@@ -1,0 +1,47 @@
+{
+  "title": "余杭水务",
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接余杭水务",
+        "description": "请先在余杭水务公众号绑定户号，再复制网上营业厅页面的完整链接。链接仅保存在 Home Assistant 配置中；过期后需要重新打开公众号并更新链接。",
+        "data": {
+          "authorization_link": "营业厅授权链接"
+        }
+      },
+      "reauth_confirm": {
+        "title": "更新余杭水务授权",
+        "description": "请先在余杭水务公众号绑定户号，再复制网上营业厅页面的完整链接。链接仅保存在 Home Assistant 配置中；过期后需要重新打开公众号并更新链接。",
+        "data": {
+          "authorization_link": "营业厅授权链接"
+        }
+      },
+      "reconfigure": {
+        "title": "更新余杭水务授权",
+        "description": "请先在余杭水务公众号绑定户号，再复制网上营业厅页面的完整链接。链接仅保存在 Home Assistant 配置中；过期后需要重新打开公众号并更新链接。",
+        "data": {
+          "authorization_link": "营业厅授权链接"
+        }
+      },
+      "account": {
+        "title": "选择已绑定水表",
+        "data": {
+          "account": "水表"
+        }
+      }
+    },
+    "error": {
+      "invalid_link": "请填写余杭水务官方营业厅的完整 HTTPS 授权链接。",
+      "invalid_auth": "授权已失效，请重新打开公众号获取链接。",
+      "cannot_connect": "暂时无法读取水务数据，请稍后重试。"
+    },
+    "abort": {
+      "no_accounts": "没有找到已绑定的余杭水务户号，请先在公众号绑定。",
+      "wrong_account": "新授权没有绑定原来的水表，请使用同一户号。",
+      "already_configured": "这个水表已经配置。",
+      "invalid_auth": "授权已失效，请重新打开公众号后重试。",
+      "reauth_successful": "授权已更新。",
+      "reconfigure_successful": "授权已更新。"
+    }
+  }
+}

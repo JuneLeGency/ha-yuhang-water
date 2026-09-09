@@ -1,0 +1,14 @@
+{
+  "domain": "yuhang_water",
+  "name": "余杭水务",
+  "codeowners": [
+    "@JuneLeGency"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/JuneLeGency/ha-yuhang-water",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/JuneLeGency/ha-yuhang-water/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
