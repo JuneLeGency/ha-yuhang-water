@@ -77,6 +77,8 @@ class WaterSensor(WaterEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
+        if self.entity_description.key == "bill_period":
+            return {"bill_history_count": len(self.coordinator.data.get("bill_history", []))}
         if self.entity_description.key in {"meter_reading", "bill_usage", "bill_amount"}:
             data = self.coordinator.data
             return {
