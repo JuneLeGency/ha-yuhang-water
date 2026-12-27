@@ -66,3 +66,29 @@ def test_unbound_account_is_never_queried():
     with pytest.raises(AuthError):
         asyncio.run(WaterApi(session, "SECRET").fetch("1234567"))
     assert len(session.calls) == 1
+
+
+def test_fetch_reuses_bill_list_without_extra_requests():
+    account = "001234"
+    session = Session(
+        Response(
+            200, {"status": "1", "mapItems": {"binders": [{"companyid": "yuhang", "hh": account}]}}
+        ),
+        Response(200, {"status": "1", "content": {"hh": account}}),
+        Response(
+            200,
+            {
+                "status": "1",
+                "items": [
+                    {"zdyf": "2026-04", "bccb": "2026-04-02", "hjje": "8元"},
+                    {"zdyf": "2026-02", "bccb": "2026-02-02", "hjje": "3元"},
+                ],
+            },
+        ),
+        Response(200, {"status": "1", "items": []}),
+    )
+    result = asyncio.run(WaterApi(session, "SECRET").fetch(account))
+    assert len(session.calls) == 4
+    assert result["bill_amount"] == 8
+    assert [row["bill_amount"] for row in result["bill_history"]] == [3, 8]
+    assert account not in repr(result)

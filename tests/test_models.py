@@ -81,3 +81,36 @@ def test_extract_token_only():
         )
         == "test-token-123"
     )
+
+
+def test_history_is_account_scoped_and_does_not_infer_payment_or_daily_usage():
+    bill = dict(
+        zdyf="2026-02",
+        bccb="2026-02-02",
+        hjje="0元",
+        ysl="0吨",
+        xzbz="交清",
+        xzrq="2026-02-05",
+        address="PRIVATE",
+    )
+    later = dict(bill, zdyf="2026-04", bccb="2026-04-02", hjje="5.70元", ysl="2吨")
+    conflict = dict(bill, zdyf="2026-01")
+    data = normalize(
+        {"hh": "account"},
+        [
+            later,
+            bill,
+            bill,
+            conflict,
+            dict(conflict, hjje="7元"),
+            dict(bill, hh="other", bccb="2026-06-02", zdyf="2026-06"),
+        ],
+        [],
+    )
+    assert data["bill_period"] == "2026-04"
+    history = data["bill_history"]
+    assert [r["bill_amount"] for r in history] == [0, 5.7]
+    assert history[0]["bill_paid"] is True
+    assert history[0]["reading_date"] == date(2026, 2, 2)
+    assert not {"xzrq", "payment_date", "daily_usage", "hh", "address"} & history[0].keys()
+    assert "PRIVATE" not in str(data)
